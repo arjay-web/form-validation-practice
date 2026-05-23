@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <form action="" id="form" novalidate>
+      <div class="form-row">
+        <label for="email">Email</label>
+        <input type="email" name="mail" id="email" required />
+      </div>
+
+      <div class="form-row">
+        <label for="country">Country</label>
+        <select name="country" id="country" required>
+          <option value="ch">Switzerland</option>
+          <option value="fr">France</option>
+          <option value="de">Germany</option>
+          <option value="nl">The Netherlands</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="postalCode">Postal Code</label>
+        <input type="text" name="postalCode" id="postalCode" required />
+      </div>
+
+      <div class="form-row">
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password" required />
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+          type="password"
+          name="confirmPassword"
+          id="confirmPassword"
+          required
+        />
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <script src="script.js"></script>
+  </body>
+</html>
