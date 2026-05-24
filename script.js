@@ -16,7 +16,6 @@ const setValidation = (field, isValid, message) => {
     field.setCustomValidity("");
   } else {
     field.setCustomValidity(message);
-    field.reportValidity();
   }
 };
 
@@ -78,7 +77,33 @@ const handlePasswordInput = () => {
   );
 };
 
+const isMatchedPassword = () => {
+  const match = password.value === confirmPassword.value;
+  return match;
+};
+
+const handleConfirmPassword = () => {
+  const match = isMatchedPassword();
+
+  setValidation(confirmPassword, match, "Password is not match");
+};
 countrySelect.addEventListener("change", checkPostalCode);
 postalCode.addEventListener("input", checkPostalCode);
 email.addEventListener("input", handleEmailInput);
 password.addEventListener("input", handlePasswordInput);
+confirmPassword.addEventListener("input", handleConfirmPassword);
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  handleEmailInput();
+  checkPostalCode();
+  handlePasswordInput();
+  handleConfirmPassword();
+
+  if (form.checkValidity()) {
+    alert("Submit success");
+  } else {
+    form.reportValidity();
+  }
+});
